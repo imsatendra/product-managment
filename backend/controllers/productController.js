@@ -37,4 +37,22 @@ const createProduct = async (req, res) => {
   }
 };
 
-module.exports = { createProduct };
+const getAllProducts = async (req, res) => {
+  try {
+    const products = await Product.find();
+    res.status(200).json({
+      success: true,
+      message: "products fetched successfully",
+      count: products.length,
+      data: products,
+    });
+  } catch (error) {
+    console.error("Error while fetching all products", error.message);
+    res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
+module.exports = { createProduct, getAllProducts };
