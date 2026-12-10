@@ -118,4 +118,47 @@ const updateProduct = async (req, res) => {
   }
 };
 
-module.exports = { createProduct, getAllProducts, updateProduct };
+const deleteProduct = async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    // Validate product ID
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      return res.status(400).json({
+        success: false,
+        message: "Invalid product ID",
+      });
+    }
+
+    // Find and delete product
+    const product = await Product.findByIdAndDelete(id);
+
+    // Check product existence
+    if (!product) {
+      return res.status(404).json({
+        success: false,
+        message: "Product not found",
+      });
+    }
+
+    return res.status(200).json({
+      success: true,
+      message: "Product deleted successfully",
+    });
+
+  } catch (error) {
+    console.error("Delete product error:", error);
+
+    return res.status(500).json({
+      success: false,
+      message: "Internal server error",
+    });
+  }
+};
+
+module.exports = {
+  createProduct,
+  getAllProducts,
+  updateProduct,
+  deleteProduct,
+};
